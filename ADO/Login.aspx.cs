@@ -62,8 +62,8 @@ namespace ADO
              * ADO.NET is a mediater between .net application and database.
              * 
              * Database Architectures:
-             * The style how the frontend part of the application will communicate
-             * backedn part of the application will be representing by 
+             * The style how the frontend part of the application will communicate with
+             * backend part of the application will be representing by 
              * data access architecture.
              * These data access architectures are of two types:
              * 1)Connected oritented architecture.
@@ -91,13 +91,13 @@ namespace ADO
              * 
              * Disadvantage:
              * it increases network traffic.
-             * Burdem on databse servers.
-             * Explicitly programmer has to write the code top open the
+             * Burden on databse servers.
+             * Explicitly programmer has to write the code to  open the
              * connection as well as to close the connection.
              * 
              * Disconnected oriented Architecture:
              * In this architecture client application will not perform all the
-             * data base operation on central data base insead of that ut wull 
+             * data base operation on central data base insead of that it will 
              * depend on local database.
              * Central database will be part of the the remote machine but local
              * database will be part of client machine.
@@ -162,7 +162,7 @@ namespace ADO
              * To communicate various database microsoft is providing 
              * various dataprovider base class liberaries.
              * using System.Data.SqlClinet;
-             * using System.Data.Oracle;
+             * using System.Data.Oracle;0
              * using System.Data.Odbc;
              * 
              * In every data provider base class lirbary to full fill 
@@ -178,6 +178,74 @@ namespace ADO
              * 2)command object
              * 3)Datareader object
              * 4)Dataadapter object.
+             * 
+             * Connection object:
+             * How to create connection object:
+             * SqlConnection con=new SqlConnection();
+             * How to open a connection to central database
+             * con.open();
+             * Open():IT is predefined member method for SQlConnection class.
+             * This method will open the connection to central database.
+             * 
+             * How to close the connection:
+             * con.Close();
+             * 
+             * Command Object:
+             * How to create command object.
+             * SqlCommand cmd=new SqlCOmmand();
+             * using command object we can execute the sql command with in
+             * sql server database.
+             * 
+             * Data Reader object:
+             * How to create data reader object:
+             * SqlDataReader dr=cmd.ExecuteReader();
+             * here cmd is a sql command object where are ExecuteReader is a method.
+             * using data reader object we can fetch the sql command object
+             * execution results and we can supply to client 
+             * application.
+             * 
+             * Data Adapter object:
+             * How to create Data adapter object:
+             * SqlDataAdapter da=new SqlDataAdapter();
+             * using data adapter we can fetch the sql command object
+             * execution result and forwarding towards to client application 
+             * then filling into local database.
+             * Dataadapter will be acting as a mediater between actual databse 
+             * and local database
+             * 
+             * local db===>dataadapter===>central db
+             * 
+             * Dataset:
+             * Dataset is nothing but local databse which we will use only in
+             * disconnected oriented architecure to store the fetched data 
+             * from central database.
+             * 
+             * how to create local database?
+             * DataSet ds=new DataSet();
+             * DataSet object will contain collection of tables.
+             * DataSet will create internally in XML format.
+             * 
+             * Dataset : It is a predefined class which is part of system
+             * data BCL and it is not part of any data provider.
+             * 
+             * What are the components we will use in connected oriented architercure?
+             * Data Provider:
+             * Connection object
+             * Command Object
+             * Data Reader object
+             * 
+             * What are the components we required to use disconnected 
+             * oriented architecure?
+             * 1)Data Provider:
+             * Connection object
+             * Command Object
+             * Data Adapter object.
+             * 2)Data Set:
+             * step by step process to communicate sql server by using
+             * dicconnected oriented architecure.
+             * 
+             * 
+             * 
              * 
              */
 
