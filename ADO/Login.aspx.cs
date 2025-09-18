@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
@@ -12,6 +13,12 @@ namespace ADO
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            //why sql connection 
+            if (!IsPostBack)
+            {
+                BindGrid();
+            }
+
             /*
              * What is ADO.net?
              * ADO.net is a Data Access Technology.
@@ -243,6 +250,70 @@ namespace ADO
              * 2)Data Set:
              * step by step process to communicate sql server by using
              * dicconnected oriented architecure.
+             *
+             *step1:  Importing Data Provider
+             *using System.Data.SqlClient;
+             *using System.Data;
+             *
+             *step2:declaring connection string
+             *string cs="Server=.;DataBase=MyDatabase;
+             *Trusted_Connection=true or uid=sa;password=123;"
+             *1)Server:
+             *we have give the machine name to which server we are connecting.
+             *2)Database:
+             *Here we have to initialize the database name which
+             *we are going to communicate.
+             *uid:here we have to initalize the user id of the sql server.
+             *pwd:here we have to initalize the password if the sql
+             *server
+             *
+             *Step3:Creating connection object
+             *sqlConnection con=new SqlConnection(cs);
+             *here cs is connection string which is from step 2.
+             *
+             *step4:Defining command object by initalizing the 
+             *SQlCommand string.
+             *SQlCOmmand cmd=new SqlCommand("select * from emp",con);
+             *
+             *step5:creating local database:
+             *DataSet ds=new DataSet();
+             *step6:creating data adapter for object by initializing command object
+             *SqlDAtaAdapter da=new SQlDataAdapter(cmd);
+             *step7://fillinf the fetched data into local database
+             *da.fill(ds,"Employee");
+             *step8:According to requirement we will perform the
+             *operation on local database.
+             *1)Inserting the record from user interface to localdatabase.
+             *2)modifying the record in local database from user interface.
+             *3)removing the record in local db from user interface.
+             *4)if the requirement is only displaying binding the data from
+             *local database to user interface.
+             *
+             *Step by Step process of sql server data base using
+             *connected oriented.
+             *step1:implementing data provider.
+             *using System.Data.SqlClient;
+             *step2:declaring connection string.
+             *string cs="server=.;database=Mydatabase;uid=sa;pwd=abc;
+             *step3:creating connection object
+             *sqlconnection con=new Sqlconnection(cs);
+             *step4:opening connection
+             *con.open();
+             *step5:creating command object
+             *sqlcommand cmd=new Sqlcommand("select * from emp",con);
+             *step6:creating data reader object
+             *sqldatareader dr=cmd.executereader();
+             *step7:
+             *bindingg data from data reader object to client application
+             *user interface
+             *step8:
+             *closing the connection:
+             *con.close();
+             *
+             *
+             *
+             * 
+             * 
              * 
              * 
              * 
@@ -251,8 +322,37 @@ namespace ADO
 
         }
 
+        private void BindGrid()
+        {
+            /*
+             * Grid View Control is one of the data bound control.
+             * using this control we display the data in rows
+             * and columns format.
+             * Whenever we want to display the data in rows and columns 
+             * format with in the page then we can use
+             * gridview control.
+             * Grid View Control got so many events 
+             * like Row Updating,Row Deleting,Page Index Changing,
+             * RowEditing and so on....
+             */
+            SqlConnection con = new SqlConnection
+                ("Server=.;Database=NewStudentDB;Trusted_Connection=true");
+            SqlDataAdapter da = new SqlDataAdapter("select * from Users", con);
+            DataSet ds = new DataSet();
+            da.Fill(ds);
+            grdData.DataSource = ds;
+            grdData.DataBind();
+        }
+
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
+            //what type of architecure did we use?
+            //Now lets use disconnected for this we will use 
+            //data grid control which is avialable under data controls.
+            //it is difficult for us to check every time to go to databse
+            //wether new record inserted or not so we will use
+            //data grid control so that we can immediately check
+            //any update ,insert or deleted on a table.
             //lblduser.Text="Your name is "+txtUsername.Text;
             //lbldpwd.Text="Your Password is "+txtpass.Text;
             SqlConnection con = new SqlConnection
@@ -266,6 +366,54 @@ namespace ADO
             txtUsername.Text = "";
             txtpass.Text = "";
             con.Close();
+           // SqlConnection con = new SqlConnection("Server=.;Database=NewStudentDB;Trusted_Connection=true");
+            SqlDataAdapter da = new SqlDataAdapter("select * from Users", con);
+            DataSet ds = new DataSet();
+            da.Fill(ds);
+            grdData.DataSource = ds;
+            grdData.DataBind();
+            //lets create one more button called update and write the functionality
+            //lets generate a click event and write those 8 steps
+            //lets update one record out of 8.
+            //lets update 6th record whose username is abc and password is xyz
+
+        }
+
+        protected void btnUpdate_Click(object sender, EventArgs e)
+        {
+            SqlConnection con=new SqlConnection
+                ("Server=.;Database=NewStudentDB;Trusted_Connection=true");
+            con.Open();
+            SqlCommand cmd = new SqlCommand
+("update Users set password='" + txtpass.Text + "' where username='" + txtUsername.Text + "'", con);
+            cmd.ExecuteNonQuery();
+            con.Close();
+            BindGrid();
+            //after update we will delete a record for that we need to add a button
+            //in the design and generate event for it and write the steps.
+        }
+
+        protected void btnDelete_Click(object sender, EventArgs e)
+        {
+            SqlConnection con=new SqlConnection("Server=.;Database=NewStudentDB;Trusted_Connection=true");
+            con.Open();
+            SqlCommand cmd=new SqlCommand("delete users where username='"+txtUsername.Text+"'",con); 
+            cmd.ExecuteNonQuery();
+            con.Close();
+            BindGrid();
+            //as of now we have 8 records lets click on delete 
+            //abc record we will delete 
+        }
+
+        protected void grdData_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {//
+            //inorder to have page index we need to allow page index = true
+            //and mention how many rows we want
+            //under page index changine event we can place the size of rows
+            //to display and what type of page setting we want we can mention.
+           grdData.PageIndex= e.NewPageIndex ;
+            BindGrid();
+           
         }
     }
 }

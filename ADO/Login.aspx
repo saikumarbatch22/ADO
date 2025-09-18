@@ -35,8 +35,14 @@
                     </td>
                 </tr>
                 <tr>
-                    <td></td>
+                    <td>
+                        <asp:Button ID="btnUpdate" runat="server" Text="Update" OnClick="btnUpdate_Click" />
+                    </td>
                     <td><asp:Button ID="btnSubmit" runat="server" Text="Submit" OnClick="btnSubmit_Click" /></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><asp:Button ID="btnDelete" runat="server" Text="Delete" OnClick="btnDelete_Click" /></td>
                 </tr>
                 <tr>
                     <td>
@@ -44,6 +50,13 @@
                     </td>
                     <td>
                         <asp:Label ID="lbldpwd" runat="server"></asp:Label>
+                    </td>
+                </tr>
+            </table>
+            <table align="center">
+                <tr>
+                    <td>
+                        <asp:GridView ID="grdData" runat="server" PageSize="5" AllowPaging="true" PagerSettings-Mode="NextPrevious" OnPageIndexChanging="grdData_PageIndexChanging" ></asp:GridView>
                     </td>
                 </tr>
             </table>
