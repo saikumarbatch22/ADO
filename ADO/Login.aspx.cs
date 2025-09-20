@@ -411,9 +411,164 @@ namespace ADO
             //and mention how many rows we want
             //under page index changine event we can place the size of rows
             //to display and what type of page setting we want we can mention.
+            
            grdData.PageIndex= e.NewPageIndex ;
             BindGrid();
-           
+            /*
+             * GridView Customization:
+             * Whenever we want to display the data by using Gridview controel
+             * according to our requirement like.
+             * for example:
+             * displaying radiobutton in one columns.
+             * displaying checkbox in one columns then we have to customize the gridview control.
+             * TO customize gridview control we can use properties ,methods,events
+             * of gridview class.
+             * 
+             * Behaviour properties of GridView control:
+             * Allow Paging: it is a boolean propety
+             * true:Gridview  will supporting paging.
+             * false(Default):GridView will not support paging.
+             * 
+             * AllowSorting:
+             * true:GridView will support sorting:
+             * false:Gridview will not support sorting.
+             * sort direction: it will decide the sorting style wethere it is ascednging or 
+             * descending.
+             * 
+             * AutoGenerate Delete button:
+             * true:it will create a delete button with in one column of the gridview.
+             * false:it will not create the delete button.
+             * 
+             * 
+             * AutoGenerate Select button:
+             * true:it will create a select button with in one column of the gridview.
+             * false:it will not create the select button.
+             * 
+             * Autogenerate edit button:
+             * true:it will create a edit button with in every row of the gridview.
+             * false:it will not create the edit button.
+             * 
+             * Autogenerate columns:
+             * true:it will display the columns automaticallyo or as it is.
+             * false:To generate the columns we have to define some code according 
+             * to the requirement.
+             * 
+             * 
+             * Style properites of the grid view control:
+             * Alternating row style:
+             * it defines the style properties for every alternate row in gridview.
+             * for example:
+             * alternating row style=backcolor="red"
+             * this will display every alternate row background color in red .
+             * 
+             * Row style:
+             * it definews the style properies of the rows of the gridview.
+             * for ex:
+             * rowstyle-backcolor="green"
+             * 
+             * Edit row style:
+             * it defiend the properties of editable row.
+             * 
+             * pagerstyle:
+             * it defined the properties of pager style (when allowpagiing=true)
+             * 
+             * header style:
+             * it defines the style properies of the header of the gridview.
+             * 
+             * footer style:
+             * it defines the style properies of the footer of the gridview.
+             * 
+             * 
+             * Apperance properites of the gridview:
+             * cellpadding:
+             * it represents the size of the cell.
+             * 
+             * cellspacing:
+             * it represents the space between  the cell.
+             * 
+             * Gridlines:
+             * 1)both (default)
+             * 2_Horizontal:
+             * 3)vertical:
+             * 
+             * 
+             * State properties of the girdview(run time properties)
+             * Columns:
+             * This property is  representing the columns of the gridview,
+             * every column of the gridview will be representing with one index
+             * value .
+             * 1st: column index value will be '0'.
+             * 2nd:  column index value will be '1'. and so on..
+             * using this property we can access any column of the gridview.
+             * 
+             * Rows:
+             * This property is  representing the rows of the gridview,
+             * every rows of the gridview will be representing with one index
+             * value .
+             * 1st: row index value will be '0'.
+             * 2nd:  row index value will be '1'. and so on..
+             * using this property we can access any row of the gridview.
+             * 
+             * 
+             * Edit index:
+             * using this property we can convert a row into editable mode as
+             * well as we can convert from editable mode to normal mode.
+             * Footerrow:IT is representing the footer row of the grid view
+             * Headerrow:IT is representing the header row of the grid view
+             * Pagecount(Allowpaging =true)
+             * This property is representing the number of pages within the 
+             * gridview.
+             * PageIndex(Allowpaging= true)
+             * when we are implementing paging gridview will display the 
+             * data with in multiple pages.
+             * 
+             * 
+             * Events of the Gridview:
+             * 
+             * RowDeleting,RowDeleted:
+             * These both events will fire when the user click the delete button within the 
+             * row of gridview.
+             * RowDeleting will fire first then RowDeleted will fire next/
+             * RowDeleting will fire after clicking the button ,before deleting the record.
+             * RowDeleted will fire after clicking the button ,and after deleting the record.
+             * 
+             * RowEditing:This event will fire when user click edit button
+             * with in the gridview rows.
+             * 
+             * RowUpdating,RowUpdated:
+             * These both events will fire when the user click the update button within the 
+             * row of gridview.
+             * Rowupdating will fire first then Rowupdated will fire next/
+             * Rowupdating will fire after clicking the button ,before updating the record.
+             * RowUpdated will fire after clicking the button ,and after updating the record.
+             * 
+             * 
+             * RowCommand:
+             * This event will fire when user click any button within the gridview.
+             * Instead of implementing mutiple events like row deleting,row editing and soon
+             * we can achieve all these by using a single event called
+             * Row Command.
+             * 
+             * RowCreated:
+             * this event will fire when new row is created with in the gridview.
+             * 
+             * RowDataBound:
+             * This event will fire when data is binding the gridview.
+             * 
+             * Page Index Changing ,Page index changed:
+             * These both events will fire when user will click the page 
+             * within the gridview.
+             * Page index chaging will fire first then page index changed will fire next.
+             * Page index chaging will fire after clicking the page link ,before changing 
+             * the gridview page.
+             * Page index changed will fire after clicking the page link ,and after clicking
+             * the gridview page.
+             * 
+             * 
+             * 
+             * 
+             */
+
         }
     }
 }
